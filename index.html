@@ -119,6 +119,19 @@
     transform: none;
     border-color: var(--border);
   }
+  .card-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+  .card.disabled .card-logo {
+    opacity: 0.72;
+  }
   .icon-circle {
     width: 52px;
     height: 52px;
@@ -191,7 +204,7 @@
 
     <section class="cards">
       <a class="card" href="https://wonna94.github.io/airport-cart-form/">
-        <div class="icon-circle icon-blue">🛺</div>
+        <img class="card-logo" src="icons/cart.png?v=1" alt="">
         <div class="info">
           <div class="title-row">
             <span class="title">교통약자 전동차 신청</span>
@@ -202,7 +215,7 @@
       </a>
 
       <a class="card" href="https://wonna94.github.io/service-apply-form/">
-        <div class="icon-circle icon-blue">♿</div>
+        <img class="card-logo" src="icons/service.png?v=1" alt="">
         <div class="info">
           <div class="title-row">
             <span class="title">휠체어 • 시각장애인 서비스 신청</span>
@@ -213,7 +226,7 @@
       </a>
 
       <a class="card" href="https://wonna94.github.io/bus-baggage-form/">
-        <div class="icon-circle icon-orange">🚎</div>
+        <img class="card-logo" src="icons/bus.png?v=1" alt="">
         <div class="info">
           <div class="title-row">
             <span class="title">버스 짐분실 • 짐바뀜</span>
@@ -224,10 +237,10 @@
       </a>
 
       <div class="card disabled" aria-disabled="true">
-        <div class="icon-circle icon-slate">🦽</div>
+        <img class="card-logo" src="icons/rental.png?v=1" alt="">
         <div class="info">
           <div class="title-row">
-            <span class="title">휠체어 · 유모차 대여</span>
+            <span class="title">휠체어 • 유모차 대여</span>
             <span class="status-pill">준비 중</span>
           </div>
           <div class="desc">고객 정보 및 반납 장소 입력 후 이미지로 보고하기</div>
