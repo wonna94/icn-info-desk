@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>인천공항 안내데스크</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ICN 안내데스크">
+<meta name="theme-color" content="#F5F7FB">
+<style>
+  :root {
+    --bg: #F5F7FB;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --sub: #64748B;
+    --border: #E2E8F0;
+    --blue: #2563EB;
+    --blue-soft: #EFF6FF;
+    --orange: #EA580C;
+    --orange-soft: #FFF7ED;
+    --slate-soft: #F1F5F9;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 20px 36px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .logo-box {
+    width: 88px;
+    height: 88px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    margin-bottom: 16px;
+  }
+  .logo-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #E0F2FE;
+    color: #0369A1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+  .hero p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--sub);
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 18px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+  .card:active {
+    transform: scale(0.98);
+    border-color: #BFDBFE;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.10);
+  }
+  .card.disabled {
+    opacity: 0.72;
+    background: #FAFCFF;
+    box-shadow: none;
+    cursor: default;
+  }
+  .card.disabled:active {
+    transform: none;
+    border-color: var(--border);
+  }
+  .icon-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: var(--blue-soft); }
+  .icon-orange { background: var(--orange-soft); }
+  .icon-slate { background: var(--slate-soft); }
+  .info {
+    flex: 1;
+    min-width: 0;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    color: #475569;
+  }
+  .desc {
+    font-size: 13px;
+    color: var(--sub);
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .arrow {
+    color: #94A3B8;
+    font-size: 20px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .footer {
+    margin-top: auto;
+    padding-top: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: #94A3B8;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="logo-box">
+        <img src="icon-192.png?v=1" alt="ICN 안내데스크" />
+      </div>
+      <span class="badge">인천공항 안내데스크</span>
+      <h1>모바일 업무 대장</h1>
+      <p>필요한 양식을 선택해 바로 작성하세요</p>
+    </header>
+
+    <section class="cards">
+      <a class="card" href="https://wonna94.github.io/airport-cart-form/">
+        <div class="icon-circle icon-blue">🛒</div>
+        <div class="info">
+          <div class="title-row">
+            <span class="title">교통약자 전동차 신청</span>
+          </div>
+          <div class="desc">항공정보·픽업장소 입력 후 이미지 공유로 바로 보고</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="card" href="https://wonna94.github.io/bus-baggage-form/">
+        <div class="icon-circle icon-orange">🧳</div>
+        <div class="info">
+          <div class="title-row">
+            <span class="title">버스 짐바뀜 대장</span>
+          </div>
+          <div class="desc">짐 분실·바뀜 접수, 사진 배지 자동 표시, 목록 관리</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <div class="card disabled" aria-disabled="true">
+        <div class="icon-circle icon-slate">♿</div>
+        <div class="info">
+          <div class="title-row">
+            <span class="title">휠체어 · 유모차 대여</span>
+            <span class="status-pill">준비 중</span>
+          </div>
+          <div class="desc">카운터별 대여 현황 및 미반납 보고 대장</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      이 페이지를 홈 화면에 추가해 두면<br>
+      모든 양식을 한 번에 열 수 있어요 · 서버 저장 없음
+    </footer>
+  </main>
+</body>
+</html>
